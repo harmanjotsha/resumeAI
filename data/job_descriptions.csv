@@ -1,0 +1,7 @@
+job_id,title,description,split
+J01,Python Backend Developer,"Build and maintain Python backend services and REST APIs. Required skills include Python, FastAPI or Django, SQL databases, testing, Git, and Docker. Cloud deployment experience is useful.",train
+J02,Data Analyst,"Analyze datasets using SQL and Python, clean data with pandas and NumPy, create Tableau dashboards, and communicate insights to stakeholders. A statistics or analytics background is useful.",train
+J03,Frontend React Developer,"Develop responsive and accessible user interfaces using JavaScript, React, HTML, and CSS. Integrate REST APIs, test browser behavior, and collaborate through Git.",validation
+J04,Machine Learning NLP Engineer,"Develop Python machine-learning and NLP pipelines. Use scikit-learn, text preprocessing, embeddings, model evaluation, and deploy services through APIs or containers.",validation
+J05,Cybersecurity Analyst,"Monitor security events and investigate incidents. Perform vulnerability assessments, network analysis, and access-control reviews using Linux, SIEM tools, and scripting.",test
+J06,Cloud DevOps Engineer,"Operate cloud infrastructure and Linux systems. Build CI/CD automation, manage Docker and Kubernetes workloads, use Terraform and Python, and monitor production services.",test

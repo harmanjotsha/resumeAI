@@ -1,0 +1,24 @@
+{
+  "version": "V3",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "prompt_strategy": "Strict JSON-only prompt with exact keys and validation.",
+  "weights": {
+    "semantic": 0.2,
+    "tfidf": 0.6,
+    "skills": 0.2
+  },
+  "weight_search": "0.1 grid, weights sum to 1; maximized mean validation NDCG@3",
+  "validation_mean_ndcg_at_3": 1.0,
+  "train_queries": [
+    "J01",
+    "J02"
+  ],
+  "validation_queries": [
+    "J03",
+    "J04"
+  ],
+  "test_queries": [
+    "J05",
+    "J06"
+  ]
+}

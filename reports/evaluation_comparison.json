@@ -1,0 +1,256 @@
+{
+  "dataset": {
+    "source": "Manually authored and relevance-labelled course benchmark; no public dataset was present in the workspace.",
+    "resumes": 12,
+    "job_descriptions": 6,
+    "labelled_pairs": 72,
+    "label_scale": {
+      "0": "not relevant",
+      "1": "partially relevant / transferable",
+      "2": "strong adjacent fit",
+      "3": "direct role fit"
+    },
+    "split_by_job": {
+      "train": [
+        "J01",
+        "J02"
+      ],
+      "validation": [
+        "J03",
+        "J04"
+      ],
+      "test": [
+        "J05",
+        "J06"
+      ]
+    },
+    "limitations": [
+      "The benchmark is small and manually authored; metrics are educational evidence, not hiring validation.",
+      "Relevance labels were assigned using the documented role/skill alignment rubric and are not public ground truth."
+    ]
+  },
+  "ranking_at_3": {
+    "V1": {
+      "ranking": {
+        "train": {
+          "precision_at_3": 1.0,
+          "recall_at_3": 0.625,
+          "mrr": 1.0,
+          "ndcg_at_3": 1.0
+        },
+        "validation": {
+          "precision_at_3": 0.666667,
+          "recall_at_3": 0.833333,
+          "mrr": 1.0,
+          "ndcg_at_3": 0.940311
+        },
+        "test": {
+          "precision_at_3": 0.833333,
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_3": 1.0
+        }
+      },
+      "cosine_calibration": {
+        "validation_fitted_mapping": {
+          "slope": 2.230002,
+          "intercept": -0.11632
+        },
+        "test_mae_after_validation_calibration": 0.095035,
+        "test_spearman_vs_relevance": 0.876659,
+        "interpretation": "Cosine-derived similarity is a ranking signal, not a probability or prediction accuracy. The linear calibration is fitted on validation labels only."
+      }
+    },
+    "V2": {
+      "ranking": {
+        "train": {
+          "precision_at_3": 0.833333,
+          "recall_at_3": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_3": 0.89944
+        },
+        "validation": {
+          "precision_at_3": 0.666667,
+          "recall_at_3": 0.833333,
+          "mrr": 1.0,
+          "ndcg_at_3": 0.96129
+        },
+        "test": {
+          "precision_at_3": 0.5,
+          "recall_at_3": 0.666667,
+          "mrr": 1.0,
+          "ndcg_at_3": 0.864565
+        }
+      },
+      "cosine_calibration": {
+        "validation_fitted_mapping": {
+          "slope": 1.524872,
+          "intercept": -0.209791
+        },
+        "test_mae_after_validation_calibration": 0.134708,
+        "test_spearman_vs_relevance": 0.753983,
+        "interpretation": "Cosine-derived similarity is a ranking signal, not a probability or prediction accuracy. The linear calibration is fitted on validation labels only."
+      }
+    },
+    "V3": {
+      "ranking": {
+        "train": {
+          "precision_at_3": 0.833333,
+          "recall_at_3": 0.541667,
+          "mrr": 1.0,
+          "ndcg_at_3": 0.96129
+        },
+        "validation": {
+          "precision_at_3": 0.833333,
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_3": 1.0
+        },
+        "test": {
+          "precision_at_3": 0.666667,
+          "recall_at_3": 0.833333,
+          "mrr": 1.0,
+          "ndcg_at_3": 0.939292
+        }
+      },
+      "cosine_calibration": {
+        "validation_fitted_mapping": {
+          "slope": 1.859659,
+          "intercept": -0.062738
+        },
+        "test_mae_after_validation_calibration": 0.092186,
+        "test_spearman_vs_relevance": 0.907328,
+        "interpretation": "Cosine-derived similarity is a ranking signal, not a probability or prediction accuracy. The linear calibration is fitted on validation labels only."
+      }
+    }
+  },
+  "v3_tuning": {
+    "version": "V3",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "prompt_strategy": "Strict JSON-only prompt with exact keys and validation.",
+    "weights": {
+      "semantic": 0.2,
+      "tfidf": 0.6,
+      "skills": 0.2
+    },
+    "weight_search": "0.1 grid, weights sum to 1; maximized mean validation NDCG@3",
+    "validation_mean_ndcg_at_3": 1.0,
+    "train_queries": [
+      "J01",
+      "J02"
+    ],
+    "validation_queries": [
+      "J03",
+      "J04"
+    ],
+    "test_queries": [
+      "J05",
+      "J06"
+    ]
+  },
+  "structured_output_reliability": {
+    "sample_count": 6,
+    "local_fallback_required_field_validation_rate": 1.0,
+    "groq_attempt_count": 0,
+    "groq_json_parsing_success_rate": null,
+    "groq_required_field_validation_rate": null,
+    "groq_successful_structured_response_rate": null,
+    "groq_response_received_count": 0,
+    "groq_json_parsed_count": 0,
+    "actual_groq_responses": 0,
+    "provider_configured": false,
+    "by_prompt_version": {
+      "V1": {
+        "sample_count": 2,
+        "local_fallback_required_field_validation_rate": 1.0,
+        "groq_json_parsing_success_rate": null,
+        "groq_required_field_validation_rate": null,
+        "groq_successful_structured_response_rate": null
+      },
+      "V2": {
+        "sample_count": 2,
+        "local_fallback_required_field_validation_rate": 1.0,
+        "groq_json_parsing_success_rate": null,
+        "groq_required_field_validation_rate": null,
+        "groq_successful_structured_response_rate": null
+      },
+      "V3": {
+        "sample_count": 2,
+        "local_fallback_required_field_validation_rate": 1.0,
+        "groq_json_parsing_success_rate": null,
+        "groq_required_field_validation_rate": null,
+        "groq_successful_structured_response_rate": null
+      }
+    },
+    "samples": [
+      {
+        "job_id": "J05",
+        "version": "V1",
+        "provider_status": "local_fallback",
+        "schema_valid": true,
+        "groq_response_received": false,
+        "groq_json_parsed": false,
+        "groq_schema_valid": false,
+        "warning": "Groq is not enabled. Local structured recommendations were generated; no resume text was sent to an external service."
+      },
+      {
+        "job_id": "J05",
+        "version": "V2",
+        "provider_status": "local_fallback",
+        "schema_valid": true,
+        "groq_response_received": false,
+        "groq_json_parsed": false,
+        "groq_schema_valid": false,
+        "warning": "Groq is not enabled. Local structured recommendations were generated; no resume text was sent to an external service."
+      },
+      {
+        "job_id": "J05",
+        "version": "V3",
+        "provider_status": "local_fallback",
+        "schema_valid": true,
+        "groq_response_received": false,
+        "groq_json_parsed": false,
+        "groq_schema_valid": false,
+        "warning": "Groq is not enabled. Local structured recommendations were generated; no resume text was sent to an external service."
+      },
+      {
+        "job_id": "J06",
+        "version": "V1",
+        "provider_status": "local_fallback",
+        "schema_valid": true,
+        "groq_response_received": false,
+        "groq_json_parsed": false,
+        "groq_schema_valid": false,
+        "warning": "Groq is not enabled. Local structured recommendations were generated; no resume text was sent to an external service."
+      },
+      {
+        "job_id": "J06",
+        "version": "V2",
+        "provider_status": "local_fallback",
+        "schema_valid": true,
+        "groq_response_received": false,
+        "groq_json_parsed": false,
+        "groq_schema_valid": false,
+        "warning": "Groq is not enabled. Local structured recommendations were generated; no resume text was sent to an external service."
+      },
+      {
+        "job_id": "J06",
+        "version": "V3",
+        "provider_status": "local_fallback",
+        "schema_valid": true,
+        "groq_response_received": false,
+        "groq_json_parsed": false,
+        "groq_schema_valid": false,
+        "warning": "Groq is not enabled. Local structured recommendations were generated; no resume text was sent to an external service."
+      }
+    ]
+  },
+  "metrics_explanation": {
+    "precision_at_3": "Fraction of the top three candidates with relevance grade at least 2.",
+    "recall_at_3": "Fraction of all candidates labelled relevant (grade at least 2) retrieved in the top three.",
+    "mrr": "Reciprocal rank of the first candidate with relevance grade at least 2.",
+    "ndcg_at_3": "Top-three ranking quality using graded relevance labels 0-3.",
+    "calibration_mae": "MAE against relevance/3 after a linear score mapping fitted only on validation labels; not accuracy.",
+    "groq_rates": "Null means no Groq key was enabled, so no LLM responses were tested. Local fallback schema validation is reported separately."
+  }
+}

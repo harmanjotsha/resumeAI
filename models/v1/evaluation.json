@@ -1,0 +1,18 @@
+{
+  "version": "V1",
+  "test_metrics": {
+    "precision_at_3": 0.833333,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_3": 1.0
+  },
+  "calibration": {
+    "validation_fitted_mapping": {
+      "slope": 2.230002,
+      "intercept": -0.11632
+    },
+    "test_mae_after_validation_calibration": 0.095035,
+    "test_spearman_vs_relevance": 0.876659,
+    "interpretation": "Cosine-derived similarity is a ranking signal, not a probability or prediction accuracy. The linear calibration is fitted on validation labels only."
+  }
+}

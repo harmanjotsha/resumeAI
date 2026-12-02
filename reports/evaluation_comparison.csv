@@ -1,0 +1,4 @@
+version,test_precision_at_3,test_recall_at_3,test_mrr,test_ndcg_at_3,test_calibrated_mae
+V1,0.833333,1.0,1.0,1.0,0.095035
+V2,0.5,0.666667,1.0,0.864565,0.134708
+V3,0.666667,0.833333,1.0,0.939292,0.092186

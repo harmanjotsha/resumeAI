@@ -1,0 +1,5 @@
+{
+  "version": "V1",
+  "description": "Unprocessed text, pairwise TF-IDF and cosine similarity.",
+  "prompt_strategy": "V1 baseline five-field structured prompt."
+}

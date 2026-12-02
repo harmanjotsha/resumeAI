@@ -1,0 +1,6 @@
+{
+  "version": "V2",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "description": "Normalized text, skill extraction, pretrained sentence embeddings and cosine similarity.",
+  "prompt_strategy": "V2 evidence-focused prompt with explicit field types and anti-invention instructions."
+}
